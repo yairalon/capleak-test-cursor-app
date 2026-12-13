@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>TeamNotes</title>
+    <script>
+      // GitHub Pages SPA fallback: redirect deep links back through index.html
+      // while preserving the path under /capleak-test-cursor-app/
+      sessionStorage.setItem(
+        'tn-redirect',
+        location.pathname + location.search + location.hash
+      );
+      location.replace('/capleak-test-cursor-app/');
+    </script>
+  </head>
+  <body></body>
+</html>
