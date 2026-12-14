@@ -8,7 +8,7 @@ import './index.css'
 const redirect = sessionStorage.getItem('tn-redirect')
 if (redirect) {
   sessionStorage.removeItem('tn-redirect')
-  const base = '/capleak-test-cursor-app'
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '')
   if (redirect.startsWith(base)) {
     const rest = redirect.slice(base.length) || '/'
     window.history.replaceState(null, '', base + rest)
@@ -17,7 +17,7 @@ if (redirect) {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter basename="/capleak-test-cursor-app">
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <AuthProvider>
         <App />
       </AuthProvider>
